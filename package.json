@@ -1,0 +1,10 @@
+{
+  "name": "hotel-saas-root",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix hotel-frontend\" \"npm run dev --prefix hotel-backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
