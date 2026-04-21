@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
 import { BookingProvider } from './context/BookingContext'
 import ProtectedRoute from './auth/ProtectedRoute'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import WhatsAppButton from './components/WhatsAppButton' // ✅ ADDED
 
 import Home from './pages/Home'
 import Rooms from './pages/Rooms'
@@ -24,6 +26,7 @@ function App() {
     <AuthProvider>
       <BookingProvider>
         <Navbar />
+
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/rooms" element={<Rooms />} />
@@ -35,22 +38,34 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/payment" element={
-            <ProtectedRoute>
-              <Payment />
-            </ProtectedRoute>
-          } />
-          <Route path="/confirmation" element={
-            <ProtectedRoute>
-              <Confirmation />
-            </ProtectedRoute>
-          } />
-          <Route path="/dashboard" element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          } />
+          <Route
+            path="/payment"
+            element={
+              <ProtectedRoute>
+                <Payment />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/confirmation"
+            element={
+              <ProtectedRoute>
+                <Confirmation />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
+
+        <WhatsAppButton /> {/* ✅ FLOATING BUTTON */}
+
         <Footer />
       </BookingProvider>
     </AuthProvider>
